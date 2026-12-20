@@ -11,6 +11,14 @@ REPO_DIR="$(cd "$(dirname "$0")" && pwd)"   # 自动定位脚本所在目录，�
 
 cd "$REPO_DIR" || { echo "找不到仓库目录：$REPO_DIR"; read -r -p "按回车关闭…"; exit 1; }
 
+# 自检：确认这是 Git 仓库（解压包若缺少 .git 会在这里拦截并给出准确原因）
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "❌ 当前目录不是 Git 仓库：缺少 .git 隐藏文件夹。"
+  echo "   推送失败与仓库名、Token 无关，是解压包不完整所致。"
+  echo "   请使用包含 .git 的完整包，或重新解压后再运行本脚本。"
+  read -r -p "按回车键关闭…"; exit 1
+fi
+
 echo "=========================================="
 echo "  一键更新 GitHub · $OWNER/$REPO"
 echo "=========================================="
