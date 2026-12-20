@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跳空缺口解读 · 学员版</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff5f5;color:#2b2b2b;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{background:linear-gradient(135deg,#c62828,#e53935);border-radius:18px;padding:30px 26px;color:#fff;box-shadow:0 6px 20px rgba(198,40,40,.25);text-align:center}
+header h1{font-size:24px;font-weight:700}
+header p{margin-top:8px;font-size:13px;color:#ffe0e0}
+.box{background:#fff;border:1px solid #ffcdd2;border-radius:14px;padding:22px;margin-top:22px;box-shadow:0 1px 4px rgba(198,40,40,.06)}
+.form{display:flex;gap:10px;margin-top:6px}
+.form input{flex:1;border:1px solid #ffcdd2;border-radius:10px;padding:13px 14px;font-size:16px;outline:none;min-width:0}
+.form input:focus{border-color:#e53935}
+.form button{background:#c62828;color:#fff;border:none;border-radius:10px;padding:0 22px;font-size:15px;font-weight:600;cursor:pointer}
+.form button:hover{background:#b71c1c}
+.tip{font-size:12.5px;color:#9e6b6b;margin-top:10px}
+#result{margin-top:22px}
+#loading{display:none;text-align:center;color:#c62828;padding:30px;font-size:14px}
+.notice{background:#fff0f0;border:1px dashed #f0b0b0;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:12.5px;color:#8a5a5a}
+.notice b{color:#c62828}
+.glossary{background:#fff;border:1px solid #ffcdd2;border-radius:14px;padding:18px 18px;margin-top:18px;box-shadow:0 1px 4px rgba(198,40,40,.06)}
+.glossary h2{font-size:16px;color:#c62828;margin-bottom:10px}
+.glossary .term{background:#fff7f7;border:1px solid #ffd5d5;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.glossary .term:last-child{margin-bottom:0}
+.glossary .term-t{color:#c62828;font-weight:700;font-size:14px;margin-bottom:5px}
+.glossary .term-d{font-size:13.5px;color:#5a4a4a;line-height:1.75}
+.glossary .term-d b{color:#b71c1c}
+.grade{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+.grade th,.grade td{border:1px solid #ffd5d5;padding:6px 8px;text-align:left;vertical-align:top}
+.grade th{background:#fde0e0;color:#c62828;font-weight:600}
+.grade .gA td:first-child,.grade .gB td:first-child{color:#c62828;font-weight:700}
+.grade .gC td:first-child{color:#ef6c00;font-weight:700}
+.grade .gD td:first-child{color:#b71c1c;font-weight:700}
+footer{text-align:center;color:#b08a8a;font-size:11.5px;margin-top:30px;line-height:1.8}
+/* 备案信息 */
+.beian{margin-top:16px;padding-top:12px;border-top:1px solid #f3d5d5;font-size:12px;color:#9a8a8a;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 12px;line-height:1.8}
+.beian a{color:#9a8a8a;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.beian a:hover{color:#c62828}
+.beian img{width:16px;height:16px;vertical-align:-3px}
+.beian .bsep{color:#e0c8c8}
+/* 表格横向滚动容器（小屏防溢出） */
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* ===== 手机适配 ===== */
+@media(max-width:480px){
+  .wrap{padding:16px 12px 44px}
+  header{padding:22px 16px;border-radius:14px}
+  header h1{font-size:21px}
+  header p{font-size:12.5px}
+  .box{padding:16px 14px;margin-top:16px}
+  /* 搜索框竖排：输入框 + 全宽大按钮，老年学员好按 */
+  .form{flex-direction:column;gap:12px}
+  .form input{width:100%;padding:14px 14px;font-size:16px}
+  .form button{width:100%;padding:14px 0;font-size:16px}
+  .tip{font-size:12px}
+  .notice{padding:12px 13px;font-size:12px}
+  .glossary{padding:14px 12px}
+  .glossary h2{font-size:15px}
+  .glossary .term{padding:11px 12px}
+  .glossary .term-t{font-size:13.5px}
+  .glossary .term-d{font-size:13px}
+  .grade{font-size:11.5px}
+  .grade th,.grade td{padding:5px 6px}
+  footer{font-size:11px;margin-top:24px}
+  .beian{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📊 跳空缺口解读</h1>
+    <p>输入股票代码或名称，一键看懂今天的跳空缺口</p>
+  </header>
+
+  <div class="box">
+    <div class="form">
+      <input id="q" type="text" placeholder="输入 6 位代码或股票名称" autocomplete="off">
+      <button onclick="runAnalyze()">解读缺口</button>
+    </div>
+    <div class="tip">支持：① 6 位代码（可带 sh/sz 前缀）② 股票中文名。回车也可提交。</div>
+  </div>
+
+  <div class="notice">
+    下面「📖 新手小课堂」用大白话讲清缺口。本工具仅供学习参考，<b>不构成投资建议</b>。
+  </div>
+
+  <div class="glossary">
+    <h2>📖 新手小课堂：先搞懂这 3 个词</h2>
+    <div class="term">
+      <div class="term-t">① 什么是「跳空缺口」？</div>
+      <div class="term-d">昨天收盘 10 元，今天一开盘直接 11 元，中间 10～11 这一段价格<b>今天根本没人交易</b>——K 线图上像缺了一块，这就是「跳空缺口」。往上跳叫向上缺口（通常偏利好），往下跳叫向下缺口（通常偏利空）。</div>
+    </div>
+    <div class="term">
+      <div class="term-t">② 什么是「回补」？</div>
+      <div class="term-d">股价后来又「爬回」那个空白区间、把缺口填上，就叫<b>回补</b>。经验上缺口迟早常被补掉：<b>有真利好撑着的缺口不容易补（强势），没利好、纯情绪砸下来的缺口容易补（弱势）</b>。所以报告里「抗回补能力」这一项，分数越高越好。</div>
+    </div>
+    <div class="term">
+      <div class="term-t">③ 质量评级 A / B / C / D 是什么意思？</div>
+      <div class="term-d">模型给每个缺口打 0～12 分，再分四档（仅为客观质量分档，不代表方向判断）：</div>
+      <div class="tbl-scroll">
+      <table class="grade">
+        <tr><th>评级</th><th>分数</th><th>档位含义</th></tr>
+        <tr class="gA"><td>A · 优质缺口</td><td>10–12</td><td>有事件撑腰、位置好、难回补、当日续涨 → 强势缺口档</td></tr>
+        <tr class="gB"><td>B · 良好缺口</td><td>7–9</td><td>整体不错但有一两处短板 → 偏强档</td></tr>
+        <tr class="gC"><td>C · 一般缺口</td><td>5–6</td><td>信号中性 → 中性档</td></tr>
+        <tr class="gD"><td>D · 风险缺口</td><td>0–4</td><td>质量差、易回补 → 弱势档</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading">⏳ 正在拉取行情并解读，请稍候…</div>
+  <div id="result"></div>
+
+  <footer>
+    分析引擎：跳空缺口解读 skill v1.0 · 行情来源：腾讯财经实时接口<br>
+    以上内容为AI生成的公开数据整理，仅供参考，不构成任何投资建议。股市有风险，投资决策请自行判断，或咨询持牌证券投资咨询机构。
+    <div class="beian">
+      <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010502062722" target="_blank" rel="noopener">
+        <img src="/static/ghs.png" alt="公安备案图标">京公网安备 11010502062722号
+      </a>
+      <span class="bsep">|</span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026054143号-1</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+function runAnalyze(){
+  const q = document.getElementById('q').value.trim();
+  const box = document.getElementById('result');
+  const loading = document.getElementById('loading');
+  if(!q){ alert('请输入股票代码或名称'); return; }
+  loading.style.display = 'block';
+  box.innerHTML = '';
+  fetch('/analyze', {
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'query=' + encodeURIComponent(q)
+  }).then(r=>r.text().then(html=>({ok:r.ok, html})))
+    .then(({ok, html})=>{
+      loading.style.display = 'none';
+      box.innerHTML = html;
+      window.scrollTo({top: box.offsetTop - 10, behavior:'smooth'});
+    })
+    .catch(e=>{
+      loading.style.display = 'none';
+      box.innerHTML = '<p style="color:#c62828;padding:20px">请求出错：'+e+'</p>';
+    });
+}
+document.getElementById('q').addEventListener('keydown', e=>{ if(e.key==='Enter') runAnalyze(); });
+</script>
+</body>
+</html>

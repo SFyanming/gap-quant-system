@@ -1,0 +1,29 @@
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 缓存 / 生成物
+__pycache__/
+*.pyc
+*.pyo
+history_cache/
+reports/
+*.log
+log.txt
+stocks_cache.json
+
+# 敏感文件（学员令牌、环境变量、密钥）
+cohorts.json
+.env
+*.env
+mirror.env
+
+# 备份 / 临时 / macOS 垃圾文件
+*.bak
+*.bak.*
+*~
+._*
+.DS_Store
+*.tmp
+repo.tar.gz
