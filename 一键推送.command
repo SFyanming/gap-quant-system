@@ -7,7 +7,7 @@
 # ===== 生成时需替换的配置 =====
 OWNER="SFYanming"
 REPO="gap-quant-system"
-REPO_DIR="/tmp/gap-publish/github_repo"
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"   # 自动定位脚本所在目录，解压到任意位置都能用
 
 cd "$REPO_DIR" || { echo "找不到仓库目录：$REPO_DIR"; read -r -p "按回车关闭…"; exit 1; }
 
